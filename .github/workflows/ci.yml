@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    name: ${{ matrix.nuxt }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        nuxt: [nuxt-4, nuxt-5-nightly]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Usar Nuxt 5 nightly
+        if: matrix.nuxt == 'nuxt-5-nightly'
+        run: |
+          pnpm pkg set "pnpm.overrides.nuxt=npm:nuxt-nightly@5x"
+          pnpm pkg set "pnpm.overrides.@nuxt/kit=npm:@nuxt/kit-nightly@5x"
+          pnpm pkg set "pnpm.overrides.@nuxt/schema=npm:@nuxt/schema-nightly@5x"
+          pnpm install --no-frozen-lockfile
+
+      - name: Instalar dependências
+        if: matrix.nuxt == 'nuxt-4'
+        run: pnpm install --frozen-lockfile
+
+      - run: pnpm dev:prepare
+      - run: pnpm lint
+      - run: pnpm test:types
+      - run: pnpm test
+      - run: pnpm prepack

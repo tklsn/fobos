@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Slab:wght@100..900&family=Tilt+Neon&family=Sedgwick+Ave+Display&display=swap");
+
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+/* Escaneia os componentes e composables do Fobos (runtime/) */
+@source "../..";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens de tema. Para customizar na aplicação, sobrescreva as variáveis:
+ *   :root { --color-primary-600: #0ea5e9; }
+ * ou declare um novo bloco `@theme` no CSS da aplicação.
+ */
+@theme {
+  --color-background: #fbfef9;
+  --color-foreground: #393e41;
+
+  --color-neutral-50: #f8fbf6;
+  --color-neutral-100: #f1f4f0;
+  --color-neutral-200: #e0e4e2;
+  --color-neutral-300: #cdd1d0;
+  --color-neutral-400: #9ba0a0;
+  --color-neutral-500: #6b7071;
+  --color-neutral-600: #4c5153;
+  --color-neutral-700: #393e41;
+  --color-neutral-800: #22272a;
+  --color-neutral-900: #15191c;
+
+  --color-primary: #574ae2;
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e2e8ff;
+  --color-primary-200: #cad3ff;
+  --color-primary-300: #aab5fd;
+  --color-primary-400: #888ef7;
+  --color-primary-500: #6b68ef;
+  --color-primary-600: #574ae2;
+  --color-primary-700: #493ac8;
+  --color-primary-800: #3c30a2;
+  --color-primary-900: #342d80;
+
+  --font-sans: "Poppins", sans-serif;
+  --font-serif: "Roboto Slab", serif;
+  --font-logo: "Tilt Neon", sans-serif;
+  --font-crew: "Sedgwick Ave Display", cursive;
+
+  --animate-fade-in: fobos-fade-in 200ms ease-out;
+  --animate-fade-out: fobos-fade-out 150ms ease-in;
+  --animate-zoom-in: fobos-zoom-in 200ms ease-out;
+  --animate-zoom-out: fobos-zoom-out 150ms ease-in;
+  --animate-slide-in-left: fobos-slide-in-left 300ms ease-out;
+  --animate-slide-out-left: fobos-slide-out-left 250ms ease-in;
+  --animate-slide-in-right: fobos-slide-in-right 300ms ease-out;
+  --animate-slide-out-right: fobos-slide-out-right 250ms ease-in;
+
+  @keyframes fobos-fade-in { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes fobos-fade-out { from { opacity: 1 } to { opacity: 0 } }
+  @keyframes fobos-zoom-in { from { opacity: 0; transform: scale(.95) } to { opacity: 1; transform: scale(1) } }
+  @keyframes fobos-zoom-out { from { opacity: 1; transform: scale(1) } to { opacity: 0; transform: scale(.95) } }
+  @keyframes fobos-slide-in-left { from { transform: translateX(-100%) } to { transform: translateX(0) } }
+  @keyframes fobos-slide-out-left { from { transform: translateX(0) } to { transform: translateX(-100%) } }
+  @keyframes fobos-slide-in-right { from { transform: translateX(100%) } to { transform: translateX(0) } }
+  @keyframes fobos-slide-out-right { from { transform: translateX(0) } to { transform: translateX(100%) } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state] {
+    animation: none !important;
+  }
+}
