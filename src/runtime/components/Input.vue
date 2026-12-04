@@ -7,6 +7,7 @@ const props = defineProps<{
   defaultValue?: string | number
   class?: HTMLAttributes['class']
   variant?: InputVariants['variant']
+  size?: InputVariants['size']
 }>()
 
 const model = defineModel<string | number>()
@@ -18,6 +19,6 @@ if (model.value === undefined && props.defaultValue !== undefined) {
 <template>
   <input
     v-model="model"
-    :class="cn(inputVariants({ variant }), props.class)"
+    :class="cn(inputVariants({ variant, size }), 'file:mr-3 file:border-0 file:bg-transparent file:text-sm file:font-medium', props.class)"
   />
 </template>

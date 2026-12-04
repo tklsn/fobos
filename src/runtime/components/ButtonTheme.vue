@@ -2,8 +2,8 @@
 import { useColorMode, useCycleList } from '@vueuse/core'
 import { computed, watch } from 'vue'
 import { useFobosLocale } from '../composables/useFobosLocale'
+import { IconMonitor, IconMoon, IconSun } from '../icons'
 import Button from './Button.vue'
-import Icon from './Icon.vue'
 import Tooltip from './Tooltip.vue'
 
 const mode = useColorMode({
@@ -14,16 +14,16 @@ const mode = useColorMode({
   },
 })
 
-const { state, next } = useCycleList(['dark', 'light', 'auto'] as const, {
+const { state, next } = useCycleList(['light', 'dark', 'auto'] as const, {
   initialValue: mode.value as 'dark' | 'light' | 'auto',
 })
 
-watch(state, value => (mode.value = value), { immediate: false })
+watch(state, value => (mode.value = value))
 
 const icon = computed(() => {
-  if (state.value === 'light') return 'material-symbols:dark-mode-outline-rounded'
-  if (state.value === 'auto') return 'fluent-mdl2:system'
-  return 'material-symbols:light-mode-outline'
+  if (state.value === 'light') return IconSun
+  if (state.value === 'dark') return IconMoon
+  return IconMonitor
 })
 
 const { t } = useFobosLocale()
@@ -32,15 +32,28 @@ const { t } = useFobosLocale()
 <template>
   <Tooltip :message="t('theme')">
     <Button
-      size="sm"
-      variant="opaque"
+      size="icon"
+      variant="ghost"
+      class="size-8"
       :aria-label="t('theme')"
       @click="next()"
     >
       <ClientOnly>
-        <Icon :icon="icon" />
+        <Transition
+          mode="out-in"
+          enter-from-class="opacity-0 rotate-45 scale-75"
+          enter-active-class="transition duration-200"
+          leave-to-class="opacity-0 -rotate-45 scale-75"
+          leave-active-class="transition duration-150"
+        >
+          <component
+            :is="icon"
+            :key="state"
+            class="size-4"
+          />
+        </Transition>
         <template #fallback>
-          <Icon icon="fluent-mdl2:system" />
+          <IconMonitor class="size-4" />
         </template>
       </ClientOnly>
     </Button>

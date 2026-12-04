@@ -51,28 +51,29 @@ export default defineNuxtConfig({
 
 | Componente | Base | Observações |
 | --- | --- | --- |
-| `Button` | `Primitive` | variantes `default`, `solid`, `opaque`, `outlined`, `danger`, `ghost`; `sending`; `as` / `as-child` |
-| `Input`, `Textarea`, `Select` | nativo | `v-model`, variantes |
+| `Button` | `Primitive` | variantes `default`, `solid`, `opaque`, `outlined`, `danger`, `ghost`, `link`; tamanhos `xs`–`lg`/`icon`; `sending`; `as` / `as-child` |
+| `Input`, `Textarea`, `Select` | nativo | `v-model`, `variant`, `size` |
+| `FormGroup` | — | `hint` e `error` abaixo do campo |
 | `SelectMenu` | `Select` | select acessível a partir de `options` |
-| `Label` | `Label` | |
-| `PinInput` | `PinInput` | `v-model: string[]`, `length`, `otp`, `mask`, evento `complete` |
-| `SegmentedControl` + `SegmentControlItem` | `RadioGroup` | `v-model` |
-| `Tabs` + `Tab` + `TabContent` | `Tabs` | `v-model`; painéis no slot `content` |
+| `Label` | `Label` | `required` mostra asterisco |
+| `PinInput` | `PinInput` | `v-model: string[]`, `length`, `size`, `otp`, `mask`, evento `complete` |
+| `SegmentedControl` + `SegmentControlItem` | `RadioGroup` | `v-model`, `block` |
+| `Tabs` + `Tab` + `TabContent` | `Tabs` | `v-model`, `variant="line" \| "pills"` (indicador animado); painéis no slot `content` |
 | `SideBarTabs`, `SideBarButton`, `SideBarBase` | `Tabs` | |
 | `Modal` | `Dialog` | `v-model:open`, `title`, `description`, `size`, slots `trigger` e `footer` |
 | `ModalBase` | `Dialog` | compatibilidade com o moon (`:is-open` + `@close`) |
-| `Sheet` | `Dialog` | painel lateral (`side="left" \| "right"`) |
+| `Sheet` | `Dialog` | painel lateral (`side="left" \| "right"`, `show-close`) |
 | `Tooltip` | `Tooltip` | `message` ou slot `content` |
-| `PopoverBase` | `Popover` | gatilho no slot padrão, conteúdo no slot `content`, `placement="bottom-end"` |
+| `PopoverBase` | `Popover` | gatilho no slot padrão, conteúdo no slot `content`, `placement`, `arrow`, `unstyled` |
 | `ScreenMapButton` | `HoverCard` | slot opcional `preview` |
 | `Steps` | `Stepper` | `v-model` base 0, slot `complete` |
 | `Splitter` | `Splitter` | slots `a` e `b`, `direction`, `auto-save-id` |
-| `Avatar` | `Avatar` | imagem com fallback de iniciais, `size` |
-| `FileUpload` | nativo | arrastar e soltar, `max-files`, `accept`, `v-model: File[]` |
+| `Avatar` | `Avatar` | imagem com fallback de iniciais, `size` (`xs`–`xl`) |
+| `FileUpload` | nativo | arrastar e soltar, lista com tamanho, `max-files`, `accept`, `hint`, `v-model: File[]` |
 | `ButtonTheme` | — | alterna dark / light / sistema |
 | `Breadcrumb`, `CardBase`, `ArticleBase`, `FormGroup`, `Icon`, `Loading` | — | |
 | `AppBaseLayout`, `LoginBaseLayout`, `NewNav` | — | layouts |
-| `Table`, `Tr`, `Th`, `Td` | — | tabela |
+| `Table`, `Tr`, `Th`, `Td` | — | tabela (`striped`) |
 
 ### Composables (auto-importados)
 
@@ -105,15 +106,39 @@ const { Component: ConfirmModal, openModal, closeModal } = useModal()
 
 ## Tema
 
-Os tokens ficam em `@theme` (`--color-primary-*`, `--color-neutral-*`, `--color-background`, `--color-foreground`, `--font-*`). Para personalizar, sobrescreva no CSS da aplicação:
+O Fobos usa **tokens semânticos**, que trocam sozinhos no dark mode (classe `.dark` no `<html>`):
+
+| Token (utilitário Tailwind) | Uso |
+| --- | --- |
+| `background` / `foreground` | fundo da página e texto principal |
+| `surface` / `surface-muted` | cards, painéis e áreas secundárias |
+| `muted` | texto secundário |
+| `border` / `border-strong` / `input` | bordas e campos |
+| `ring` | anel de foco |
+| `primary`, `primary-hover`, `primary-foreground` | ação principal |
+| `primary-soft`, `primary-soft-foreground` | destaques suaves (item ativo, badges) |
+| `danger`, `danger-soft`, `success-soft`, `warning-soft` (+ `-foreground`) | estados |
+
+Exemplo: `bg-surface text-foreground border-border`. Evite `dark:` para cores: os tokens já resolvem isso.
+
+Para personalizar, sobrescreva as variáveis `--fobos-*` (e, se quiser, a paleta `--color-primary-*`):
 
 ```css
 :root {
-  --color-primary-600: #0ea5e9;
+  --fobos-primary: #0ea5e9;
+  --fobos-primary-hover: #0284c7;
+  --fobos-primary-soft: #e0f2fe;
+  --fobos-primary-soft-foreground: #0369a1;
+}
+
+.dark {
+  --fobos-surface: #111827;
 }
 ```
 
-Se a aplicação já registra o Tailwind por conta própria, use `fobos: { tailwind: false }` e importe o CSS do Fobos (ou só os tokens) no seu CSS.
+O `<body>` já recebe `background`, `foreground` e a fonte `sans`. Os ícones internos (fechar, check, chevrons, upload, spinner, tema) são SVG embutidos e não dependem da API do Iconify.
+
+Se a aplicação já registra o Tailwind por conta própria, use `fobos: { tailwind: false }` e importe o CSS do Fobos no seu CSS.
 
 ## Migrando do moon
 

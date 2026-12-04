@@ -14,6 +14,6 @@ const model = defineModel<string>()
 <template>
   <textarea
     v-model="model"
-    :class="cn(inputVariants({ variant }), 'min-h-20', props.class)"
+    :class="cn(inputVariants({ variant }), 'field-sizing-content h-auto min-h-20 py-2 leading-relaxed', props.class)"
   />
 </template>

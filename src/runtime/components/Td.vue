@@ -1,5 +1,5 @@
 <template>
-  <td class="px-3 py-2 text-center">
+  <td class="px-4 py-3 align-middle whitespace-nowrap">
     <slot />
   </td>
 </template>

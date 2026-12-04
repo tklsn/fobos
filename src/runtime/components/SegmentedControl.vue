@@ -6,6 +6,8 @@ import { cn } from '../composables/cn'
 const props = defineProps<{
   disabled?: boolean
   name?: string
+  /** Ocupa toda a largura, dividindo os itens igualmente. */
+  block?: boolean
   class?: HTMLAttributes['class']
 }>()
 
@@ -19,7 +21,8 @@ const model = defineModel<string>()
     :disabled="disabled"
     :name="name"
     :class="cn(
-      'inline-flex gap-1 rounded-md border border-foreground/25 bg-neutral-300 p-1 dark:border-background/25 dark:bg-neutral-900',
+      'inline-flex h-9 w-fit items-center gap-0.5 rounded-lg bg-surface-muted p-0.5 ring-1 ring-border ring-inset dark:bg-black/20',
+      block && 'flex w-full *:flex-1',
       props.class,
     )"
   >

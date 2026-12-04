@@ -15,9 +15,11 @@ const props = defineProps<{
     :value="value"
     :disabled="disabled"
     :class="cn(
-      'shrink-0 border border-transparent p-3 text-sm font-medium text-neutral-400 transition-all outline-hidden hover:text-neutral-500 focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50',
-      'data-[state=active]:rounded-t-md data-[state=active]:border-foreground/25 data-[state=active]:border-b-0 data-[state=active]:bg-neutral-100 data-[state=active]:px-6 data-[state=active]:text-primary-500',
-      'dark:data-[state=active]:border-background/25 dark:data-[state=active]:bg-neutral-800',
+      'relative inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted transition-colors',
+      'outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+      'data-[state=active]:text-foreground',
+      'group-data-[variant=line]/tabs:mb-1.5 group-data-[variant=line]/tabs:hover:bg-surface-muted dark:group-data-[variant=line]/tabs:hover:bg-white/5',
+      'group-data-[variant=pills]/tabs:h-8 group-data-[variant=pills]/tabs:data-[state=active]:bg-surface group-data-[variant=pills]/tabs:data-[state=active]:shadow-sm dark:group-data-[variant=pills]/tabs:data-[state=active]:bg-neutral-700',
       props.class,
     )"
   >
