@@ -35,7 +35,10 @@
     "test": "vitest run",
     "test:watch": "vitest watch",
     "test:types": "vue-tsc --noEmit && cd playground && vue-tsc -b --noEmit",
-    "release": "pnpm lint && pnpm test && pnpm prepack && changelogen --release --push"
+    "release": "pnpm lint && pnpm test && pnpm dev:prepare && pnpm prepack && node scripts/release.mjs --push && npm publish",
+    "release:nolint": "pnpm dev:prepare && pnpm prepack && node scripts/release.mjs --push",
+    "commit": "cz",
+    "prepare": "husky"
   },
   "packageManager": "pnpm@9.5.0",
   "dependencies": {
@@ -60,7 +63,10 @@
     "@nuxtjs/i18n": "^10",
     "@types/node": "^24",
     "changelogen": "^0.6.2",
+    "commitizen": "^5.0.2",
+    "cz-conventional-changelog": "^5.0.0",
     "eslint": "^10.16.0",
+    "husky": "^9.1.7",
     "nuxt": "^4.7.1",
     "typescript": "^5.9",
     "vitest": "^4",
@@ -82,5 +88,10 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
   }
 }

@@ -167,4 +167,18 @@ pnpm test          # testes SSR (fixtures pt-BR e en/prefixo)
 pnpm prepack       # build do módulo
 ```
 
-O CI roda lint, tipos, testes e build contra o Nuxt 4 e o Nuxt 5 nightly.
+O workflow **Testes** roda lint, tipos, testes e build contra o Nuxt 4 e o Nuxt 5 nightly em cada PR e push no `main`.
+
+## Publicação
+
+Segue o mesmo fluxo do `@tklsn/moon`:
+
+1. Commits no padrão [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `refactor:`…). Use `pnpm commit` para o assistente do commitizen. O hook de pre-commit (husky) roda o lint.
+2. Cada push no `main` dispara o workflow **CI**, que roda `pnpm run release:nolint`:
+   - gera o build do módulo;
+   - sobe a versão **minor** (`0.2.0 → 0.3.0`), escreve o `CHANGELOG.md` a partir dos commits (changelogen), cria o commit `chore(release): vX.Y.0` e a tag, e faz push;
+   - cria a GitHub Release da tag.
+3. Em seguida, `npm publish` publica no GitHub Packages (`@tklsn/fobos`).
+4. O workflow **NPM Package Update Notification** avisa no Discord (secret `DISCORD_WEBHOOK_URL`).
+
+Para publicar manualmente, da sua máquina: `pnpm release` (lint + testes + build + versão + publish).
