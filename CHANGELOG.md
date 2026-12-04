@@ -1,6 +1,6 @@
 # Changelog
 
-## Não lançado — refinamento visual
+## Refinamento visual (notas detalhadas do PR #1)
 
 ### Visual
 - Tokens semânticos (`surface`, `muted`, `border`, `ring`, `primary-soft`...) que trocam sozinhos no dark mode; o dark mode foi revisto por inteiro.
