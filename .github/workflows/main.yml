@@ -1,0 +1,41 @@
+name: CI
+
+# Mesmo fluxo do @tklsn/moon: cada push no main gera uma nova versão minor
+# (changelogen), commita o CHANGELOG + tag, cria a GitHub Release e publica
+# no GitHub Packages.
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com/
+          scope: '@tklsn'
+      - run: pnpm install --frozen-lockfile
+      - run: git config --global user.email "${{ github.actor }}@users.noreply.github.com"
+      - run: git config --global user.name "${{ github.actor }}"
+      - run: pnpm run release:nolint
+        env:
+          # Permite ao changelogen criar a GitHub Release da nova tag
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

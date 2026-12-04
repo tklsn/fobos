@@ -1,0 +1,53 @@
+name: NPM Package Update Notification
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types:
+      - completed
+  push:
+    tags:
+      - v**
+  workflow_dispatch:
+
+jobs:
+  notify-discord:
+    # Só avisa quando a publicação deu certo.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Get package info
+        id: package
+        run: |
+          echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+          echo "name=$(node -p "require('./package.json').name")" >> $GITHUB_OUTPUT
+
+      - name: Send Discord notification
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -H "Content-Type: application/json" -X POST -d '{
+            "username": "GitHub",
+            "avatar_url": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
+            "content": "",
+            "embeds": [{
+              "title": "${{ steps.package.outputs.name }} v${{ steps.package.outputs.version }}",
+              "description": "A new version of ${{ steps.package.outputs.name }} was deployed.",
+              "color": 5814783,
+              "url": "https://github.com/${{ github.repository }}/releases/tag/v${{ steps.package.outputs.version }}",
+              "author": {
+                "name": "${{ github.actor }}",
+                "icon_url": "https://github.com/${{ github.actor }}.png"
+              }
+            },
+            {
+            "title": "@tklsn/fobos",
+            "description": "A new version of @tklsn/fobos was deployed.",
+            "color": 5814783,
+            "url": "https://github.com/tklsn/fobos/pkgs/npm/fobos"
+            }
+            ]
+          }' $DISCORD_WEBHOOK
