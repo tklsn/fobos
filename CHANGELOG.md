@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.0
+
+
+### 🚀 Enhancements
+
+- Fobos v0.1.0 — moon para Nuxt 4/5 sobre Reka UI ([b6a8f9f](https://github.com/tklsn/fobos/commit/b6a8f9f))
+- **ui:** Refinamento visual completo ([4996424](https://github.com/tklsn/fobos/commit/4996424))
+
+### 🤖 CI
+
+- Publicação de pacote no mesmo estilo do moon ([01fb50c](https://github.com/tklsn/fobos/commit/01fb50c))
+
+### ❤️ Contributors
+
+- Silvercent011 ([@silvercent011](https://github.com/silvercent011))
+
 ## Refinamento visual (notas detalhadas do PR #1)
 
 ### Visual
