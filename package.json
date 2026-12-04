@@ -1,6 +1,6 @@
 {
   "name": "@tklsn/fobos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fobos - UI da The Koala Solution para Nuxt 4/5, construída sobre Reka UI",
   "repository": {
     "type": "git",
