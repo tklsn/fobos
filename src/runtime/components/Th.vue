@@ -1,5 +1,5 @@
 <template>
-  <th class="px-3 py-2 font-semibold">
+  <th class="h-10 px-4 text-left align-middle text-xs font-medium tracking-wide whitespace-nowrap text-muted uppercase">
     <slot />
   </th>
 </template>

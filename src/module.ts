@@ -35,7 +35,8 @@ export interface ModuleOptions {
    */
   tailwind: 'vite' | 'postcss' | false
   /**
-   * Aplica classes de fundo/texto no `<body>` com suporte a dark mode.
+   * Suaviza a troca de tema (transição de cores no `<body>`).
+   * Fundo e texto do `<body>` já vêm dos tokens `background`/`foreground`.
    * @default false
    */
   dark: boolean
@@ -100,7 +101,7 @@ export default defineNuxtModule<ModuleOptions>({
     }
 
     if (options.dark) {
-      const bodyClass = 'bg-background text-foreground dark:bg-neutral-900 dark:text-background transition-colors'
+      const bodyClass = 'transition-colors duration-300'
       const head = nuxt.options.app.head
       head.bodyAttrs = {
         ...head.bodyAttrs,

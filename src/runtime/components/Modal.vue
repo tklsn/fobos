@@ -13,8 +13,8 @@ import {
 import type { HTMLAttributes } from 'vue'
 import { cn } from '../composables/cn'
 import { useFobosLocale } from '../composables/useFobosLocale'
-import CardBase from './CardBase.vue'
-import Icon from './Icon.vue'
+import { IconClose } from '../icons'
+import { focusRing } from '../variants'
 
 const props = withDefaults(defineProps<{
   title?: string
@@ -56,61 +56,60 @@ function preventIfLocked(event: Event) {
     </DialogTrigger>
     <DialogPortal>
       <DialogOverlay
-        class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xl data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in"
+        class="fixed inset-0 z-50 bg-neutral-950/50 backdrop-blur-[2px] data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in"
       />
       <DialogContent
+        v-bind="description ? {} : { 'aria-describedby': undefined }"
         :class="cn(
-          'fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 outline-hidden data-[state=closed]:animate-zoom-out data-[state=open]:animate-zoom-in',
+          'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col',
+          'rounded-xl border border-border bg-surface text-foreground shadow-2xl shadow-black/20 outline-hidden',
+          'data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in',
           sizes[size],
           props.class,
         )"
-        v-bind="description ? {} : { 'aria-describedby': undefined }"
         @escape-key-down="preventIfLocked"
         @pointer-down-outside="preventIfLocked"
         @interact-outside="preventIfLocked"
       >
-        <CardBase class="flex-col gap-4 p-5 text-foreground shadow-xl dark:text-background">
-          <header
-            v-if="title || !hideClose"
-            class="flex items-start justify-between gap-5"
+        <header
+          v-if="title || description"
+          class="flex flex-col gap-1.5 px-6 pt-6 pr-14"
+        >
+          <DialogTitle
+            v-if="title"
+            class="font-serif text-xl leading-tight font-semibold tracking-tight"
           >
-            <div class="flex flex-col gap-1">
-              <DialogTitle
-                v-if="title"
-                class="font-serif text-2xl font-bold"
-              >
-                {{ title }}
-              </DialogTitle>
-              <VisuallyHidden v-else>
-                <DialogTitle>{{ t('close') }}</DialogTitle>
-              </VisuallyHidden>
-              <DialogDescription
-                v-if="description"
-                class="text-sm text-neutral-500 dark:text-neutral-300"
-              >
-                {{ description }}
-              </DialogDescription>
-            </div>
-            <DialogClose
-              v-if="!hideClose"
-              class="rounded-md p-1 text-neutral-500 transition-colors hover:text-primary-700 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
-              :aria-label="t('close')"
-            >
-              <Icon
-                icon="mdi:close"
-                width="20"
-                height="20"
-              />
-            </DialogClose>
-          </header>
+            {{ title }}
+          </DialogTitle>
+          <DialogDescription
+            v-if="description"
+            class="text-sm text-muted"
+          >
+            {{ description }}
+          </DialogDescription>
+        </header>
+        <VisuallyHidden v-if="!title">
+          <DialogTitle>{{ t('close') }}</DialogTitle>
+        </VisuallyHidden>
+
+        <div class="overflow-y-auto px-6 py-5 text-sm leading-relaxed">
           <slot />
-          <footer
-            v-if="$slots.footer"
-            class="flex justify-end gap-2"
-          >
-            <slot name="footer" />
-          </footer>
-        </CardBase>
+        </div>
+
+        <footer
+          v-if="$slots.footer"
+          class="flex flex-col-reverse gap-2 rounded-b-xl border-t border-border bg-surface-muted px-6 py-4 sm:flex-row sm:justify-end"
+        >
+          <slot name="footer" />
+        </footer>
+
+        <DialogClose
+          v-if="!hideClose"
+          :class="cn('absolute top-4 right-4 inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground', focusRing)"
+          :aria-label="t('close')"
+        >
+          <IconClose class="size-4" />
+        </DialogClose>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>

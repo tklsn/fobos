@@ -6,7 +6,7 @@ import { cn } from '../composables/cn'
 const props = withDefaults(defineProps<{
   src?: string
   name: string
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   /** Atraso (ms) antes de mostrar as iniciais enquanto a imagem carrega. */
   delayMs?: number
   class?: HTMLAttributes['class']
@@ -16,6 +16,7 @@ const props = withDefaults(defineProps<{
 })
 
 const sizes = {
+  xs: 'size-6 text-[10px]',
   sm: 'size-8 text-xs',
   md: 'size-10 text-sm',
   lg: 'size-14 text-lg',
@@ -35,10 +36,12 @@ const initials = computed(() =>
 <template>
   <AvatarRoot
     :class="cn(
-      'inline-flex aspect-square shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-primary-500 bg-neutral-900 align-middle transition-all select-none hover:border-2 active:border-4',
+      'relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-full align-middle select-none',
+      'bg-primary-100 ring-2 ring-surface dark:bg-primary-950',
       sizes[size],
       props.class,
     )"
+    :title="name"
   >
     <AvatarImage
       v-if="src"
@@ -48,7 +51,7 @@ const initials = computed(() =>
     />
     <AvatarFallback
       :delay-ms="src ? delayMs : undefined"
-      class="flex size-full items-center justify-center font-medium text-white"
+      class="flex size-full items-center justify-center font-semibold tracking-wide text-primary-700 dark:text-primary-300"
     >
       {{ initials }}
     </AvatarFallback>

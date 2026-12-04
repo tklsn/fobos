@@ -15,9 +15,11 @@ const props = defineProps<{
     :value="value"
     :disabled="disabled"
     :class="cn(
-      'cursor-pointer rounded-sm px-6 py-2 text-sm font-bold transition-all outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
-      'text-neutral-700 hover:bg-neutral-200 dark:text-neutral-200 dark:hover:bg-neutral-700',
-      'data-[state=checked]:bg-primary-500 data-[state=checked]:text-white data-[state=checked]:ring-1 data-[state=checked]:ring-primary-600 dark:data-[state=checked]:bg-neutral-600 dark:data-[state=checked]:ring-neutral-700',
+      'inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted transition-[color,background-color,box-shadow] duration-150',
+      'outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
+      'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+      'data-[state=checked]:bg-surface data-[state=checked]:text-foreground data-[state=checked]:shadow-sm data-[state=checked]:ring-1 data-[state=checked]:ring-border',
+      'dark:data-[state=checked]:bg-neutral-700 dark:data-[state=checked]:ring-white/5',
       props.class,
     )"
   >

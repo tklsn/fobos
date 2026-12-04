@@ -27,7 +27,7 @@ watch(model, value => emit('change', value ?? ''), { immediate: true })
     :orientation="orientation"
   >
     <TabsList
-      class="flex gap-2 pl-5"
+      class="flex gap-1"
       :class="{ 'flex-col': orientation === 'vertical' }"
     >
       <TabsTrigger

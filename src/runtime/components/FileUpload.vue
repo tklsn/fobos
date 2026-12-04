@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
+import { cn } from '../composables/cn'
 import { useFobosLocale } from '../composables/useFobosLocale'
+import { IconClose, IconFile, IconImage, IconUpload } from '../icons'
+import { focusRing } from '../variants'
 import Button from './Button.vue'
-import CardBase from './CardBase.vue'
-import Icon from './Icon.vue'
 
 /**
  * Upload de arquivos com arrastar-e-soltar.
@@ -15,6 +16,8 @@ const props = withDefaults(defineProps<{
   accept?: Record<string, string[]> | string
   disabled?: boolean
   name?: string
+  /** Texto auxiliar abaixo do título (ex.: "PNG ou JPG até 5 MB"). */
+  hint?: string
 }>(), {
   maxFiles: 1,
 })
@@ -30,7 +33,8 @@ const files = defineModel<File[]>({ default: () => [] })
 const { t } = useFobosLocale()
 const inputId = useId()
 const input = ref<HTMLInputElement>()
-const dragging = ref(false)
+const dragDepth = ref(0)
+const dragging = computed(() => dragDepth.value > 0)
 
 const acceptList = computed<string[]>(() => {
   if (!props.accept) return []
@@ -82,7 +86,7 @@ function onChange(event: Event) {
 }
 
 function onDrop(event: DragEvent) {
-  dragging.value = false
+  dragDepth.value = 0
   addFiles(event.dataTransfer?.files)
 }
 
@@ -90,27 +94,39 @@ function openPicker() {
   input.value?.click()
 }
 
-function fileIcon(file: File) {
-  const sub = file.type.split('/')[1]
-  return sub ? `bxs:file-${sub}` : 'mdi:file'
+function formatSize(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`
+  const units = ['KB', 'MB', 'GB']
+  let value = bytes / 1024
+  let unit = 0
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024
+    unit++
+  }
+  return `${value.toFixed(value < 10 ? 1 : 0)} ${units[unit]}`
+}
+
+function extension(file: File) {
+  return file.name.includes('.') ? file.name.split('.').pop()!.toUpperCase() : ''
 }
 </script>
 
 <template>
-  <div
-    class="w-full rounded-md border border-dashed border-primary/70 p-3 transition-all hover:bg-primary/10"
-    :class="{
-      'border-2 bg-primary/40': dragging,
-      'pointer-events-none opacity-50': disabled,
-    }"
-    :data-dragging="dragging ? '' : undefined"
-    :data-disabled="disabled ? '' : undefined"
-    @dragover.prevent="dragging = true"
-    @dragenter.prevent="dragging = true"
-    @dragleave.prevent="dragging = false"
-    @drop.prevent="onDrop"
-  >
-    <div class="flex h-full flex-col items-center justify-center gap-2 text-center">
+  <div class="flex w-full flex-col gap-3">
+    <div
+      :class="cn(
+        'group relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border-strong bg-surface-muted/60 px-6 py-8 text-center transition-colors',
+        'hover:border-primary/50 hover:bg-primary-soft/40',
+        dragging && 'border-primary bg-primary-soft',
+        disabled && 'pointer-events-none opacity-50',
+      )"
+      :data-dragging="dragging ? '' : undefined"
+      :data-disabled="disabled ? '' : undefined"
+      @dragenter.prevent="dragDepth++"
+      @dragover.prevent
+      @dragleave.prevent="dragDepth = Math.max(0, dragDepth - 1)"
+      @drop.prevent="onDrop"
+    >
       <input
         :id="inputId"
         ref="input"
@@ -125,44 +141,29 @@ function fileIcon(file: File) {
       />
 
       <div
-        v-if="!files.length"
-        class="flex flex-col"
+        class="flex size-12 items-center justify-center rounded-full bg-surface text-primary shadow-xs ring-1 ring-border transition-transform duration-200 group-hover:-translate-y-0.5"
+        :class="{ '-translate-y-0.5 scale-110': dragging }"
       >
-        <span class="text-center font-serif text-lg">{{ t('dropHere') }}</span>
-        <span class="text-center">{{ t('or') }}</span>
+        <IconUpload class="size-5" />
       </div>
 
-      <ul
-        v-else
-        class="flex flex-wrap justify-center gap-3"
-      >
-        <li
-          v-for="file in files"
-          :key="`${file.name}-${file.size}-${file.lastModified}`"
-        >
-          <CardBase class="relative aspect-square w-28 flex-col p-2 underline decoration-primary">
-            <button
-              type="button"
-              class="absolute top-1 right-1 rounded p-0.5 hover:text-red-600"
-              :aria-label="`${t('delete')} ${file.name}`"
-              @click="removeFile(file)"
-            >
-              <Icon icon="mdi:close" />
-            </button>
-            <div class="flex flex-1 items-center justify-center">
-              <Icon
-                :icon="fileIcon(file)"
-                class="text-4xl"
-              />
-            </div>
-            <div class="truncate text-sm">
-              {{ file.name }}
-            </div>
-          </CardBase>
-        </li>
-      </ul>
+      <div class="flex flex-col gap-1">
+        <span class="text-sm font-medium text-foreground">{{ t('dropHere') }}</span>
+        <span
+          v-if="hint"
+          class="text-xs text-muted"
+        >{{ hint }}</span>
+      </div>
+
+      <div class="flex w-full max-w-48 items-center gap-3 text-xs text-muted">
+        <span class="h-px flex-1 bg-border-strong" />
+        {{ t('or') }}
+        <span class="h-px flex-1 bg-border-strong" />
+      </div>
 
       <Button
+        size="sm"
+        variant="outlined"
         :disabled="disabled"
         :aria-controls="inputId"
         @click="openPicker"
@@ -170,5 +171,46 @@ function fileIcon(file: File) {
         {{ t('addFile') }}
       </Button>
     </div>
+
+    <TransitionGroup
+      v-if="files.length"
+      tag="ul"
+      class="flex flex-col gap-2"
+      enter-from-class="opacity-0 -translate-y-1"
+      enter-active-class="transition duration-200"
+      leave-to-class="opacity-0"
+      leave-active-class="transition duration-150"
+    >
+      <li
+        v-for="file in files"
+        :key="`${file.name}-${file.size}-${file.lastModified}`"
+        class="flex items-center gap-3 rounded-lg border border-border bg-surface p-2.5 pr-3 shadow-xs"
+      >
+        <div class="relative flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
+          <IconImage
+            v-if="file.type.startsWith('image/')"
+            class="size-5"
+          />
+          <IconFile
+            v-else
+            class="size-5"
+          />
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col">
+          <span class="truncate text-sm font-medium">{{ file.name }}</span>
+          <span class="text-xs text-muted">
+            <template v-if="extension(file)">{{ extension(file) }} · </template>{{ formatSize(file.size) }}
+          </span>
+        </div>
+        <button
+          type="button"
+          :class="cn('inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-danger-soft hover:text-danger', focusRing)"
+          :aria-label="`${t('delete')} ${file.name}`"
+          @click="removeFile(file)"
+        >
+          <IconClose class="size-4" />
+        </button>
+      </li>
+    </TransitionGroup>
   </div>
 </template>

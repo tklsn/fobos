@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { useFobosLocale } from '../composables/useFobosLocale'
-import Icon from './Icon.vue'
+import { IconSpinner } from '../icons'
+
+defineProps<{ label?: string }>()
 
 const { t } = useFobosLocale()
 </script>
 
 <template>
   <div
-    class="flex size-full items-center justify-center"
+    class="flex size-full flex-col items-center justify-center gap-3 text-muted"
     role="status"
-    :aria-label="t('loading')"
+    :aria-label="label ?? t('loading')"
   >
-    <Icon
-      icon="ph:spinner-gap-bold"
-      class="size-10 animate-spin"
-    />
+    <IconSpinner class="size-8 text-primary" />
+    <span
+      v-if="label"
+      class="text-sm"
+    >{{ label }}</span>
   </div>
 </template>

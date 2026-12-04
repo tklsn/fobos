@@ -32,10 +32,19 @@ const props = withDefaults(defineProps<{
     </SplitterPanel>
     <SplitterResizeHandle
       :class="cn(
-        'bg-neutral-300 transition-colors outline-hidden hover:bg-primary-500 focus-visible:bg-primary-500 data-[state=drag]:bg-primary-600 dark:bg-neutral-700',
-        direction === 'horizontal' ? 'w-1' : 'h-1',
+        'group/handle relative flex items-center justify-center bg-border outline-hidden transition-colors hover:bg-primary/60 focus-visible:bg-primary data-[state=drag]:bg-primary',
+        direction === 'horizontal'
+          ? 'w-px after:absolute after:inset-y-0 after:-inset-x-1.5'
+          : 'h-px after:absolute after:inset-x-0 after:-inset-y-1.5',
       )"
-    />
+    >
+      <div
+        :class="cn(
+          'z-10 rounded-full border border-border-strong bg-surface shadow-xs transition-colors group-hover/handle:border-primary group-data-[state=drag]/handle:border-primary',
+          direction === 'horizontal' ? 'h-8 w-1.5' : 'h-1.5 w-8',
+        )"
+      />
+    </SplitterResizeHandle>
     <SplitterPanel
       :default-size="defaultSize[1]"
       :min-size="minSize"
