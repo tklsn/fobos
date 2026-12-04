@@ -2,15 +2,17 @@
 import { Primitive, type PrimitiveProps } from 'reka-ui'
 import { computed, type HTMLAttributes } from 'vue'
 import { cn } from '../composables/cn'
-import { buttonVariants, type ButtonVariants } from '../variants'
 import { useFobosLocale } from '../composables/useFobosLocale'
-import Icon from './Icon.vue'
+import { IconSpinner } from '../icons'
+import { buttonVariants, type ButtonVariants } from '../variants'
 
 interface ButtonProps extends PrimitiveProps {
   variant?: ButtonVariants['variant']
   size?: ButtonVariants['size']
   /** Mostra o estado de envio e desabilita o botão. */
   sending?: boolean
+  /** Texto exibido durante o envio (padrão: "Enviando"). */
+  sendingText?: string
   disabled?: boolean
   type?: 'button' | 'submit' | 'reset'
   class?: HTMLAttributes['class']
@@ -37,16 +39,10 @@ const isDisabled = computed(() => props.disabled || props.sending)
     :data-disabled="isDisabled ? '' : undefined"
     :class="cn(buttonVariants({ variant, size }), props.class)"
   >
-    <span
-      v-if="sending"
-      class="flex items-center gap-2"
-    >
-      <Icon
-        icon="eos-icons:loading"
-        class="animate-spin"
-      />
-      {{ t('sending') }}
-    </span>
+    <template v-if="sending">
+      <IconSpinner class="size-4" />
+      {{ sendingText ?? t('sending') }}
+    </template>
     <slot v-else />
   </Primitive>
 </template>

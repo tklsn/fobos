@@ -9,6 +9,7 @@ import {
   StepperTrigger,
 } from 'reka-ui'
 import { computed } from 'vue'
+import { IconCheck } from '../icons'
 import type { StepItem } from '../types'
 import Icon from './Icon.vue'
 
@@ -36,58 +37,82 @@ const rekaStep = computed({
     model.value = value - 1
   },
 })
+
+function status(index: number) {
+  if (index < model.value) return 'completed'
+  if (index === model.value) return 'current'
+  return 'upcoming'
+}
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-6">
     <StepperRoot
       v-model="rekaStep"
       :linear="linear"
       :orientation="orientation"
-      class="flex justify-between"
-      :class="{ 'flex-col': orientation === 'vertical' }"
+      class="flex w-full"
+      :class="orientation === 'vertical' ? 'flex-col gap-2' : 'items-start'"
     >
       <StepperItem
         v-for="(step, index) in steps"
         :key="index"
-        v-slot="{ state }"
         :step="index + 1"
         :completed="index < model"
-        class="group flex items-start"
-        :class="{ 'flex-1': index < steps.length - 1 }"
+        :data-status="status(index)"
+        class="group/step relative flex"
+        :class="[
+          orientation === 'vertical' ? 'items-start gap-3' : 'flex-col items-center',
+          index < steps.length - 1 ? 'flex-1' : orientation === 'horizontal' ? 'flex-1' : '',
+        ]"
       >
-        <StepperTrigger class="flex flex-col items-center gap-1 rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500">
+        <StepperSeparator
+          v-if="index < steps.length - 1"
+          class="absolute rounded-full bg-border-strong transition-colors duration-300 group-data-[status=completed]/step:bg-primary"
+          :class="orientation === 'vertical'
+            ? 'top-11 bottom-[-0.25rem] left-[1.1875rem] w-0.5'
+            : 'top-5 right-[calc(-50%+1.75rem)] left-[calc(50%+1.75rem)] h-0.5 -translate-y-1/2'"
+        />
+        <StepperTrigger
+          class="group/trigger flex shrink-0 rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
+        >
           <StepperIndicator
-            class="flex size-14 items-center justify-center rounded-full p-2 text-white transition-all"
-            :class="state === 'inactive' && !isComplete
-              ? 'bg-neutral-400 opacity-50 dark:bg-neutral-200'
-              : 'bg-primary'"
+            class="relative z-10 flex size-10 items-center justify-center rounded-full border-2 text-sm font-semibold transition-all duration-300
+              group-data-[status=completed]/step:border-primary group-data-[status=completed]/step:bg-primary group-data-[status=completed]/step:text-primary-foreground
+              group-data-[status=current]/step:border-primary group-data-[status=current]/step:bg-surface group-data-[status=current]/step:text-primary group-data-[status=current]/step:ring-4 group-data-[status=current]/step:ring-primary/15
+              group-data-[status=upcoming]/step:border-border-strong group-data-[status=upcoming]/step:bg-surface group-data-[status=upcoming]/step:text-muted"
           >
+            <IconCheck
+              v-if="index < model && !step.iconRef"
+              class="size-5"
+            />
             <Icon
-              v-if="step.iconRef"
+              v-else-if="step.iconRef"
               :icon="step.iconRef"
-              class="text-4xl"
+              class="text-lg"
             />
             <span
               v-else
-              class="text-xl font-bold"
+              class="tabular-nums"
             >{{ index + 1 }}</span>
           </StepperIndicator>
-          <StepperTitle class="text-sm font-medium">
+        </StepperTrigger>
+        <div
+          class="flex flex-col gap-0.5"
+          :class="orientation === 'vertical' ? 'pt-2 pb-6' : 'mt-3 items-center px-2 text-center'"
+        >
+          <StepperTitle
+            class="text-sm font-medium transition-colors group-data-[status=upcoming]/step:text-muted"
+          >
             {{ step.title }}
           </StepperTitle>
           <StepperDescription
             v-if="step.description"
-            class="text-xs text-neutral-500"
+            class="text-xs text-muted"
           >
             {{ step.description }}
           </StepperDescription>
-        </StepperTrigger>
-        <StepperSeparator
-          v-if="index < steps.length - 1"
-          class="mx-2 mt-6 h-2 flex-1 rounded-full transition-colors"
-          :class="index < model ? 'bg-primary' : 'bg-neutral-400 opacity-50 dark:bg-neutral-200'"
-        />
+        </div>
       </StepperItem>
     </StepperRoot>
 
