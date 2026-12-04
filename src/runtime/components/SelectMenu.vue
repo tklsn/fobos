@@ -14,8 +14,9 @@ import {
 import type { HTMLAttributes } from 'vue'
 import { cn } from '../composables/cn'
 import { useFobosLocale } from '../composables/useFobosLocale'
+import { IconCheck, IconChevronDown } from '../icons'
 import type { SelectOption } from '../types'
-import Icon from './Icon.vue'
+import { floatingPanel, inputVariants, type InputVariants } from '../variants'
 
 /** Select acessível (Reka UI) a partir de uma lista de opções. */
 const props = defineProps<{
@@ -24,6 +25,7 @@ const props = defineProps<{
   disabled?: boolean
   name?: string
   required?: boolean
+  size?: InputVariants['size']
   class?: HTMLAttributes['class']
 }>()
 
@@ -41,20 +43,28 @@ const { t } = useFobosLocale()
   >
     <SelectTrigger
       :class="cn(
-        'inline-flex min-w-40 items-center justify-between gap-2 rounded-md border border-primary px-3 py-2 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/40 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[placeholder]:text-neutral-400 dark:bg-neutral-800',
+        inputVariants({ size }),
+        'inline-flex cursor-pointer items-center justify-between gap-2 text-left data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[placeholder]:text-muted data-[state=open]:border-primary data-[state=open]:ring-3 data-[state=open]:ring-ring/20',
         props.class,
       )"
     >
-      <SelectValue :placeholder="placeholder ?? t('selectPlaceholder')" />
+      <SelectValue
+        class="truncate"
+        :placeholder="placeholder ?? t('selectPlaceholder')"
+      />
       <SelectIcon as-child>
-        <Icon icon="mdi:chevron-down" />
+        <IconChevronDown class="size-4 text-muted transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
       </SelectIcon>
     </SelectTrigger>
     <SelectPortal>
       <SelectContent
         position="popper"
-        :side-offset="4"
-        class="z-50 max-h-(--reka-select-content-available-height) min-w-(--reka-select-trigger-width) overflow-hidden rounded-md border border-foreground/25 bg-neutral-100 shadow-lg data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in dark:border-background/25 dark:bg-neutral-800 dark:text-background"
+        :side-offset="6"
+        :collision-padding="8"
+        :class="cn(
+          floatingPanel,
+          'max-h-(--reka-select-content-available-height) min-w-(--reka-select-trigger-width) origin-(--reka-select-content-transform-origin) overflow-hidden data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in',
+        )"
       >
         <SelectViewport class="p-1">
           <SelectItem
@@ -62,12 +72,12 @@ const { t } = useFobosLocale()
             :key="String(option.value)"
             :value="option.value"
             :disabled="option.disabled"
-            class="relative flex cursor-pointer items-center rounded-sm py-1.5 pr-2 pl-7 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-primary-500 data-[highlighted]:text-white"
+            class="relative flex h-8 cursor-pointer items-center rounded-md pr-8 pl-2.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-40 data-[highlighted]:bg-surface-muted data-[state=checked]:font-medium data-[state=checked]:text-primary-soft-foreground dark:data-[highlighted]:bg-white/5"
           >
-            <SelectItemIndicator class="absolute left-1.5 inline-flex items-center">
-              <Icon icon="mdi:check" />
-            </SelectItemIndicator>
             <SelectItemText>{{ option.label }}</SelectItemText>
+            <SelectItemIndicator class="absolute right-2.5 inline-flex items-center text-primary">
+              <IconCheck class="size-4" />
+            </SelectItemIndicator>
           </SelectItem>
         </SelectViewport>
       </SelectContent>

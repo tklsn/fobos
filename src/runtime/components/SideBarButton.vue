@@ -11,17 +11,22 @@ const props = withDefaults(defineProps<PrimitiveProps & {
   as: 'button',
   variant: 'inactive',
 })
-
-const base = 'text-md flex items-center justify-start gap-2 rounded-l-md px-3 py-2 transition-all outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50'
-const active = 'bg-neutral-700 text-white hover:bg-primary-600'
-const inactive = 'bg-transparent text-foreground hover:bg-primary-500 hover:text-white dark:text-background dark:hover:bg-primary-50 dark:hover:text-foreground'
 </script>
 
 <template>
   <Primitive
     :as="as"
     :as-child="asChild"
-    :class="cn(base, variant === 'active' ? active : inactive, props.class)"
+    :data-active="variant === 'active' ? '' : undefined"
+    :class="cn(
+      'group/sb relative flex h-9 w-full items-center justify-start gap-3 rounded-md px-3 text-sm font-medium transition-colors',
+      'outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+      '[&_svg]:size-[18px] [&_svg]:shrink-0',
+      variant === 'active'
+        ? 'bg-primary-soft text-primary-soft-foreground [&_svg]:text-primary'
+        : 'text-muted hover:bg-surface-muted hover:text-foreground dark:hover:bg-white/5',
+      props.class,
+    )"
   >
     <slot />
   </Primitive>

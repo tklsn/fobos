@@ -1,15 +1,19 @@
 <template>
-  <nav class="sticky top-0 z-10 h-svh py-2 pl-2 md:flex print:hidden">
-    <div
-      class="flex h-full w-72 flex-col justify-between rounded-md border border-neutral-400/30 bg-neutral-100 p-6 backdrop-blur-3xl transition-all dark:border-neutral-900/20 dark:bg-neutral-800"
-    >
-      <div class="flex flex-col gap-5">
-        <div class="flex items-start justify-between gap-2">
-          <slot name="top" />
-        </div>
+  <nav class="sticky top-0 z-10 h-svh p-2 pr-0 md:flex print:hidden">
+    <div class="flex h-full w-64 flex-col gap-6 rounded-xl border border-border bg-surface p-4 shadow-xs">
+      <div
+        v-if="$slots.top"
+        class="flex min-h-9 items-center justify-between gap-2 px-1"
+      >
+        <slot name="top" />
+      </div>
+      <div class="-mx-1 flex flex-1 flex-col gap-1 overflow-y-auto px-1">
         <slot />
       </div>
-      <div class="flex h-9 w-full overflow-hidden rounded-md">
+      <div
+        v-if="$slots.bottom"
+        class="flex w-full items-center gap-2 border-t border-border pt-4"
+      >
         <slot name="bottom" />
       </div>
     </div>

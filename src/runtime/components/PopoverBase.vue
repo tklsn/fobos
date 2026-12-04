@@ -9,6 +9,7 @@ import {
 import { computed, type HTMLAttributes } from 'vue'
 import { cn } from '../composables/cn'
 import { parsePlacement, type PopoverPlacement } from '../types'
+import { floatingPanel } from '../variants'
 
 /**
  * Popover: o slot `default` é o gatilho, o slot `content` é o conteúdo.
@@ -20,11 +21,13 @@ const props = withDefaults(defineProps<{
   sideOffset?: number
   arrow?: boolean
   modal?: boolean
+  /** Remove o painel padrão (borda, fundo, sombra e padding). */
+  unstyled?: boolean
   class?: HTMLAttributes['class']
 }>(), {
   tooltipMessage: '',
   placement: 'top-start',
-  sideOffset: 6,
+  sideOffset: 8,
 })
 
 const open = defineModel<boolean>('open')
@@ -45,9 +48,10 @@ const position = computed(() => parsePlacement(props.placement))
         :side="position.side"
         :align="position.align"
         :side-offset="sideOffset"
+        :collision-padding="8"
         :class="cn(
-          'z-20 outline-hidden data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',
-          !$slots.content && 'rounded-md bg-neutral-900 px-3 py-2 text-sm text-white',
+          'z-50 origin-(--reka-popover-content-transform-origin) outline-hidden data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in',
+          !unstyled && [floatingPanel, 'max-w-sm p-4 text-sm'],
           props.class,
         )"
       >
@@ -55,8 +59,10 @@ const position = computed(() => parsePlacement(props.placement))
           {{ tooltipMessage }}
         </slot>
         <PopoverArrow
-          v-if="arrow"
-          class="fill-neutral-900"
+          v-if="arrow && !unstyled"
+          class="fill-surface stroke-border"
+          :width="12"
+          :height="6"
         />
       </PopoverContent>
     </PopoverPortal>

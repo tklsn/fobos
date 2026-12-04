@@ -1,9 +1,16 @@
 <template>
-  <div class="flex h-screen flex-col justify-between">
-    <header class="sticky top-0 flex h-20 items-center justify-between bg-neutral-100 px-8 dark:bg-neutral-800">
+  <div class="flex min-h-svh flex-col bg-background">
+    <header class="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-surface/80 px-6 backdrop-blur-md md:px-8">
       <slot name="header" />
     </header>
-    <slot />
-    <slot name="footer" />
+    <main class="flex flex-1 flex-col">
+      <slot />
+    </main>
+    <footer
+      v-if="$slots.footer"
+      class="border-t border-border px-6 py-4 text-sm text-muted md:px-8"
+    >
+      <slot name="footer" />
+    </footer>
   </div>
 </template>

@@ -14,7 +14,7 @@ const props = defineProps<{
   <TabsContent
     :value="value"
     :force-mount="forceMount"
-    :class="cn('outline-hidden', props.class)"
+    :class="cn('outline-hidden data-[state=active]:animate-fade-in', props.class)"
   >
     <slot />
   </TabsContent>

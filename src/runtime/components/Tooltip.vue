@@ -21,9 +21,9 @@ const props = withDefaults(defineProps<{
   class?: HTMLAttributes['class']
 }>(), {
   side: 'top',
-  align: 'start',
+  align: 'center',
   sideOffset: 6,
-  delayDuration: 0,
+  delayDuration: 150,
 })
 
 const open = defineModel<boolean>('open')
@@ -43,15 +43,21 @@ const open = defineModel<boolean>('open')
           :side="side"
           :align="align"
           :side-offset="sideOffset"
+          :collision-padding="8"
           :class="cn(
-            'z-50 rounded-md bg-neutral-900 px-3 py-2 text-sm text-white shadow-md data-[state=closed]:animate-fade-out data-[state=delayed-open]:animate-fade-in data-[state=instant-open]:animate-fade-in',
+            'z-50 max-w-xs rounded-md bg-neutral-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-md dark:bg-neutral-100 dark:text-neutral-900',
+            'origin-(--reka-tooltip-content-transform-origin) data-[state=closed]:animate-pop-out data-[state=delayed-open]:animate-pop-in data-[state=instant-open]:animate-pop-in',
             props.class,
           )"
         >
           <slot name="content">
             {{ message }}
           </slot>
-          <TooltipArrow class="fill-neutral-900" />
+          <TooltipArrow
+            class="fill-neutral-900 dark:fill-neutral-100"
+            :width="10"
+            :height="5"
+          />
         </TooltipContent>
       </TooltipPortal>
     </TooltipRoot>

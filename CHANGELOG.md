@@ -1,5 +1,28 @@
 # Changelog
 
+## Não lançado — refinamento visual
+
+### Visual
+- Tokens semânticos (`surface`, `muted`, `border`, `ring`, `primary-soft`...) que trocam sozinhos no dark mode; o dark mode foi revisto por inteiro.
+- Escala de tamanhos única: botões, inputs, selects e itens de menu com 36px por padrão.
+- Foco visível e consistente (`ring`) em todos os elementos interativos.
+- Ícones internos em SVG embutido (sem depender da API do Iconify e sem flash no SSR).
+- Animações de entrada/saída para modal, sheet, popover, tooltip e select; respeita `prefers-reduced-motion`.
+- Restyle de todos os componentes: abas com indicador animado, segmented control estilo iOS, sidebar com item ativo suave, steps com estados concluído/atual/próximo, upload com lista de arquivos, tabela com cabeçalho e linhas mais legíveis.
+- Fontes do Google reduzidas aos pesos realmente usados.
+
+### Novas props
+- `Button`: variante `link`. `Input`/`Select`/`SelectMenu`: `size`. `Label`: `required`. `FormGroup`: `hint` e `error`.
+- `Tabs`: `variant="line" | "pills"`. `SegmentedControl`: `block`. `PinInput`: `size`. `Avatar`: tamanho `xs`.
+- `PopoverBase`: `unstyled`. `Sheet`: `show-close`. `FileUpload`: `hint`. `Table`: `striped`. `Loading`: `label`.
+
+### Mudanças que podem afetar a aplicação
+- `foreground`/`background` agora são tokens que se invertem no dark mode: troque `dark:text-background` por `text-foreground`.
+- Variantes de `CardBase` (`primary`, `danger`, `success`, `warning`) agora usam fundos suaves em vez de cores sólidas.
+- `PopoverBase` com slot `content` agora tem painel próprio; use `unstyled` para o comportamento anterior.
+- `Th`/`Td` alinham à esquerda.
+- O `<body>` recebe fundo, cor de texto e fonte do tema por padrão.
+
 ## v0.1.0
 
 Primeira versão do Fobos — sucessor do `@tklsn/moon` para Nuxt 4/5, construído sobre o [Reka UI](https://reka-ui.com/).

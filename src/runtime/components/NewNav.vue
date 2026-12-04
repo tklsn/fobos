@@ -1,17 +1,11 @@
-<script setup lang="ts">
-import CardBase from './CardBase.vue'
-</script>
-
 <template>
-  <CardBase
-    as="nav"
-    class="rounded-none border-x-0 border-t-0 p-3"
-  >
-    <div class="flex flex-1 items-center justify-between gap-5 md:container md:mx-auto">
-      <div class="flex flex-1 items-center gap-5">
+  <nav class="sticky top-0 z-30 border-b border-border bg-surface/80 backdrop-blur-md">
+    <div class="flex h-14 items-center justify-between gap-4 px-4 md:container md:mx-auto">
+      <div class="flex min-w-0 flex-1 items-center gap-6">
         <NuxtLink
           v-if="$slots.logo"
           to="/"
+          class="shrink-0 rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <slot name="logo" />
         </NuxtLink>
@@ -21,5 +15,5 @@ import CardBase from './CardBase.vue'
         <slot name="right" />
       </div>
     </div>
-  </CardBase>
+  </nav>
 </template>
