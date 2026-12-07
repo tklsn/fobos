@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.3.0
+
+[compare changes](https://github.com/tklsn/fobos/compare/v0.2.0...v0.3.0)
+
+### 🚀 Enhancements
+
+- **components:** Alert, StatusBadge, ProgressCard, Skeleton e EmptyState ([47c91af](https://github.com/tklsn/fobos/commit/47c91af))
+- **components:** Accordion, BottomNav, Pager, TocList e count/icon no Tab ([7132769](https://github.com/tklsn/fobos/commit/7132769))
+- **playground:** Seções Estados e Conteúdo com os novos componentes ([92ee416](https://github.com/tklsn/fobos/commit/92ee416))
+
+### 📖 Documentation
+
+- Componentes novos na tabela do README ([e67e20d](https://github.com/tklsn/fobos/commit/e67e20d))
+
+### ✅ Tests
+
+- Componentes de estado, navegação e conteúdo (SSR) ([66eb38d](https://github.com/tklsn/fobos/commit/66eb38d))
+
+### ❤️ Contributors
+
+- Sidney Alex <silvercenturion2@gmail.com>
+
 ## v0.2.0
 
 
