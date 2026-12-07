@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.4.0
+
+[compare changes](https://github.com/tklsn/fobos/compare/v0.3.0...v0.4.0)
+
+### 🚀 Enhancements
+
+- **dropdown:** DropdownMenu sobre Reka UI; SideBarBase com variant flat; Button dangerOutlined e iconSm ([55cc3d5](https://github.com/tklsn/fobos/commit/55cc3d5))
+
+### 🩹 Fixes
+
+- **button:** Não colocar type nem disabled no elemento filho com asChild ([6de066d](https://github.com/tklsn/fobos/commit/6de066d))
+
+### ❤️ Contributors
+
+- Sidney Alex <silvercenturion2@gmail.com>
+
 ## v0.3.0
 
 [compare changes](https://github.com/tklsn/fobos/compare/v0.2.0...v0.3.0)
