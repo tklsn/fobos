@@ -13,6 +13,7 @@ export type FobosLocaleCode = 'pt-BR' | 'en' | (string & {})
 export type FobosMessageKey
   = | 'theme' | 'sending' | 'loading' | 'close' | 'dropHere' | 'or' | 'addFile'
     | 'delete' | 'selectPlaceholder' | 'breadcrumb' | 'previous' | 'next'
+    | 'bottomNav' | 'generating' | 'pagination' | 'toc'
 export type FobosMessages = Record<FobosMessageKey, string>
 
 export interface ModuleOptions {
