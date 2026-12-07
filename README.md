@@ -51,7 +51,7 @@ export default defineNuxtConfig({
 
 | Componente | Base | Observações |
 | --- | --- | --- |
-| `Button` | `Primitive` | variantes `default`, `solid`, `opaque`, `outlined`, `danger`, `ghost`, `link`; tamanhos `xs`–`lg`/`icon`; `sending`; `as` / `as-child` |
+| `Button` | `Primitive` | variantes `default`, `solid`, `opaque`, `outlined`, `danger`, `dangerOutlined`, `ghost`, `link`; tamanhos `xs`–`lg`/`icon`/`iconSm`; `sending`; `as` / `as-child` |
 | `Input`, `Textarea`, `Select` | nativo | `v-model`, `variant`, `size` |
 | `FormGroup` | — | `hint` e `error` abaixo do campo |
 | `SelectMenu` | `Select` | select acessível a partir de `options` |
@@ -68,7 +68,8 @@ export default defineNuxtConfig({
 | `BottomNav` + `BottomNavItem` | — | `items` ou slot padrão; `hidden`; item: `label`, `icon`, `to`, `active`, `dot`; alvos de 44 px |
 | `Pager` | — | `prev` e `next` (`label`, `to`; `next.disabled`) |
 | `TocList` | — | `items` (`id`, `label`, `level`), `active`; rola até a âncora |
-| `SideBarTabs`, `SideBarButton`, `SideBarBase` | `Tabs` | |
+| `SideBarTabs`, `SideBarButton`, `SideBarBase` | `Tabs` | `SideBarBase`: `variant` `card` (padrão) ou `flat` |
+| `DropdownMenu` + `DropdownMenuTrigger` + `DropdownMenuContent` + `DropdownMenuItem` | `DropdownMenu` | `v-model:open`, `modal`; gatilho com `as-child`; conteúdo com `align`, `side`, `side-offset`; item com `disabled` e evento `select` |
 | `Modal` | `Dialog` | `v-model:open`, `title`, `description`, `size`, slots `trigger` e `footer` |
 | `ModalBase` | `Dialog` | compatibilidade com o moon (`:is-open` + `@close`) |
 | `Sheet` | `Dialog` | painel lateral (`side="left" \| "right"`, `show-close`) |

@@ -1,6 +1,23 @@
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { cn } from '../composables/cn'
+
+const props = withDefaults(defineProps<{
+  /** `flat` remove borda, fundo, sombra e cantos do contêiner interno. */
+  variant?: 'card' | 'flat'
+  class?: HTMLAttributes['class']
+}>(), {
+  variant: 'card',
+})
+</script>
+
 <template>
-  <nav class="sticky top-0 z-10 h-svh p-2 pr-0 md:flex print:hidden">
-    <div class="flex h-full w-64 flex-col gap-6 rounded-xl border border-border bg-surface p-4 shadow-xs">
+  <nav :class="cn('sticky top-0 z-10 h-svh p-2 pr-0 md:flex print:hidden', props.class)">
+    <div
+      :class="props.variant === 'card'
+        ? 'flex h-full w-64 flex-col gap-6 rounded-xl border border-border bg-surface p-4 shadow-xs'
+        : 'flex h-full w-64 flex-col gap-6 p-4'"
+    >
       <div
         v-if="$slots.top"
         class="flex min-h-9 items-center justify-between gap-2 px-1"
