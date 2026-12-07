@@ -24,6 +24,7 @@ export const buttonVariants = cva(
         opaque: 'bg-primary-soft text-primary-soft-foreground hover:bg-primary-100 dark:hover:bg-primary-500/25',
         outlined: 'border border-border-strong bg-surface text-foreground shadow-xs hover:border-input hover:bg-surface-muted',
         danger: 'bg-danger text-white shadow-xs hover:bg-danger-hover',
+        dangerOutlined: 'border border-danger bg-transparent text-danger shadow-xs hover:bg-danger-soft',
         ghost: 'text-foreground hover:bg-surface-muted dark:hover:bg-white/5',
         link: 'text-primary underline-offset-4 hover:underline active:translate-y-0',
       },
@@ -33,6 +34,7 @@ export const buttonVariants = cva(
         default: 'h-9 px-4',
         lg: 'h-11 rounded-lg px-6 text-base',
         icon: 'size-9',
+        iconSm: 'size-8',
       },
     },
     compoundVariants: [

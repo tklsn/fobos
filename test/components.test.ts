@@ -72,4 +72,25 @@ describe('componentes de estado, navegação e conteúdo (pt-BR)', async () => {
     expect(html).toContain('Aba com contagem')
     expect(html).toContain('>7</span>')
   })
+
+  it('DropdownMenu: gatilho com aria-haspopup e conteúdo fechado', async () => {
+    const html = await $fetch<string>('/')
+    expect(html).toContain('aria-haspopup="menu"')
+    expect(html).toContain('menu-gatilho')
+    expect(html).not.toContain('item-menu')
+  })
+
+  it('Button: variante dangerOutlined e tamanho iconSm (32 px)', async () => {
+    const html = await $fetch<string>('/')
+    expect(html).toMatch(/class="[^"]*border-danger[^"]*text-danger[^"]*"/)
+    expect(html).toContain('botao-perigo')
+    expect(html).toMatch(/<button[^>]*size-8[^>]*aria-label="fechar-pequeno"/)
+  })
+
+  it('SideBarBase: variante card mantém o contêiner; flat não tem borda, fundo nem cantos', async () => {
+    const html = await $fetch<string>('/')
+    expect(html).toContain('class="flex h-full w-64 flex-col gap-6 rounded-xl border border-border bg-surface p-4 shadow-xs"')
+    expect(html).toContain('class="flex h-full w-64 flex-col gap-6 p-4"')
+    expect(html).toContain('sidebar-flat')
+  })
 })

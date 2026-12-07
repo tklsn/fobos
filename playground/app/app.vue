@@ -431,7 +431,40 @@ function fakeSend() {
                   <Button disabled>
                     Desabilitado
                   </Button>
+                  <Button
+                    variant="dangerOutlined"
+                    size="iconSm"
+                    aria-label="Remover"
+                  >
+                    <Icon icon="lucide:x" />
+                  </Button>
                 </div>
+              </Demo>
+
+              <Demo
+                title="Menu"
+                description="DropdownMenu com ícones e item desabilitado."
+              >
+                <DropdownMenu>
+                  <DropdownMenuTrigger as-child>
+                    <Button variant="outlined">
+                      Ações
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem>
+                      <Icon icon="lucide:pencil" />
+                      Editar
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled>
+                      Arquivar
+                    </DropdownMenuItem>
+                    <DropdownMenuItem class="text-danger">
+                      <Icon icon="lucide:trash-2" />
+                      Excluir
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </Demo>
 
               <Demo

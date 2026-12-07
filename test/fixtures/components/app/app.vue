@@ -55,5 +55,30 @@ const accordion = ref('a')
         Aba com contagem
       </Tab>
     </Tabs>
+    <DropdownMenu>
+      <DropdownMenuTrigger as-child>
+        <Button variant="outlined">
+          menu-gatilho
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>item-menu</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+    <Button variant="dangerOutlined">
+      botao-perigo
+    </Button>
+    <Button
+      size="iconSm"
+      aria-label="fechar-pequeno"
+    >
+      x
+    </Button>
+    <SideBarBase variant="flat">
+      sidebar-flat
+    </SideBarBase>
+    <SideBarBase>
+      sidebar-card
+    </SideBarBase>
   </div>
 </template>
