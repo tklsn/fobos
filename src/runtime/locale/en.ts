@@ -13,4 +13,8 @@ export default {
   breadcrumb: 'Breadcrumb',
   previous: 'Previous',
   next: 'Next',
+  bottomNav: 'Bottom navigation',
+  generating: 'Generating',
+  pagination: 'Pagination',
+  toc: 'On this page',
 } satisfies typeof ptBR

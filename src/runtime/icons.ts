@@ -69,6 +69,21 @@ export const IconMonitor = createIcon('Monitor', [
   ['path', { d: 'M8 21h8m-4-4v4' }],
 ])
 
+export const IconInfo = createIcon('Info', [
+  ['circle', { cx: 12, cy: 12, r: 10 }],
+  ['path', { d: 'M12 16v-4m0-4h.01' }],
+])
+
+export const IconAlert = createIcon('Alert', [
+  ['path', { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' }],
+  ['path', { d: 'M12 9v4m0 4h.01' }],
+])
+
+export const IconClock = createIcon('Clock', [
+  ['circle', { cx: 12, cy: 12, r: 10 }],
+  ['path', { d: 'M12 6v6l4 2' }],
+])
+
 /** Spinner animado. */
 export const IconSpinner = defineComponent({
   name: 'FobosIconSpinner',
