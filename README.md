@@ -58,7 +58,16 @@ export default defineNuxtConfig({
 | `Label` | `Label` | `required` mostra asterisco |
 | `PinInput` | `PinInput` | `v-model: string[]`, `length`, `size`, `otp`, `mask`, evento `complete` |
 | `SegmentedControl` + `SegmentControlItem` | `RadioGroup` | `v-model`, `block` |
-| `Tabs` + `Tab` + `TabContent` | `Tabs` | `v-model`, `variant="line" \| "pills"` (indicador animado); painéis no slot `content` |
+| `Tabs` + `Tab` + `TabContent` | `Tabs` | `v-model`, `variant="line" \| "pills"` (indicador animado); painéis no slot `content`; `Tab` aceita `count` e slot `icon` |
+| `Alert` | — | `variant` `info`, `success`, `warning`, `danger` (`role="alert"` só no danger); `title`, slot `action` |
+| `StatusBadge` | — | `status` `success`, `progress`, `pending`, `failure`, `warning`; ícone + `label` |
+| `ProgressCard` | `Progress` | `title`, `value`, `max`, `caption`, slot `meta`; sem `value`, barra indeterminada |
+| `Skeleton` | — | `variant` `line`, `block`, `circle`; `width`, `height`; `aria-busy` |
+| `EmptyState` | — | `title`, `description`; slots `icon` e `action` |
+| `Accordion` + `AccordionItem` | `Accordion` | `type` (`single`/`multiple`), `v-model`, `collapsible`; item: `value`, `title`, slot `trigger` |
+| `BottomNav` + `BottomNavItem` | — | `items` ou slot padrão; `hidden`; item: `label`, `icon`, `to`, `active`, `dot`; alvos de 44 px |
+| `Pager` | — | `prev` e `next` (`label`, `to`; `next.disabled`) |
+| `TocList` | — | `items` (`id`, `label`, `level`), `active`; rola até a âncora |
 | `SideBarTabs`, `SideBarButton`, `SideBarBase` | `Tabs` | |
 | `Modal` | `Dialog` | `v-model:open`, `title`, `description`, `size`, slots `trigger` e `footer` |
 | `ModalBase` | `Dialog` | compatibilidade com o moon (`:is-open` + `@close`) |
