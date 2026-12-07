@@ -32,8 +32,8 @@ const isDisabled = computed(() => props.disabled || props.sending)
   <Primitive
     :as="as"
     :as-child="asChild"
-    :type="as === 'button' ? type : undefined"
-    :disabled="as === 'button' ? isDisabled : undefined"
+    :type="as === 'button' && !asChild ? type : undefined"
+    :disabled="as === 'button' && !asChild ? isDisabled : undefined"
     :aria-disabled="isDisabled || undefined"
     :aria-busy="sending || undefined"
     :data-disabled="isDisabled ? '' : undefined"
