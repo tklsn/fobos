@@ -11,4 +11,8 @@ export default {
   breadcrumb: 'Navegação estrutural',
   previous: 'Anterior',
   next: 'Próximo',
+  bottomNav: 'Navegação inferior',
+  generating: 'Gerando',
+  pagination: 'Paginação',
+  toc: 'Neste documento',
 }

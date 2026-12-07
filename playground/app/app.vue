@@ -11,6 +11,8 @@ const bio = ref('')
 const files = ref<File[]>([])
 const modalOpen = ref(false)
 const sending = ref(false)
+const accordionOpen = ref<string>('a')
+const navActive = ref('home')
 
 const { Component: ConfirmModal, openModal, closeModal } = useModal()
 const { Component: MobileNav, openModal: openNav, closeModal: closeNav } = useSideBarModal()
@@ -175,8 +177,207 @@ function fakeSend() {
           <Icon icon="lucide:table" />
           Dados
         </Tab>
+        <Tab
+          value="estados"
+          :count="3"
+        >
+          <template #icon>
+            <Icon icon="lucide:activity" />
+          </template>
+          Estados
+        </Tab>
+        <Tab value="conteudo">
+          <Icon icon="lucide:book-open" />
+          Conteúdo
+        </Tab>
 
         <template #content>
+          <TabContent value="estados">
+            <div class="grid gap-5 lg:grid-cols-2">
+              <Demo
+                title="Alert"
+                description="Variantes info, success, warning e danger (role=alert)."
+                wide
+              >
+                <Alert title="Projeto salvo">
+                  Suas alterações foram salvas automaticamente.
+                </Alert>
+                <Alert
+                  variant="success"
+                  title="Geração concluída"
+                >
+                  Os artefatos já estão disponíveis.
+                </Alert>
+                <Alert
+                  variant="warning"
+                  title="Créditos baixos"
+                >
+                  Restam poucos créditos nesta conta.
+                  <template #action>
+                    <Button
+                      size="sm"
+                      variant="outlined"
+                    >
+                      Ver saldo
+                    </Button>
+                  </template>
+                </Alert>
+                <Alert
+                  variant="danger"
+                  title="Falha na geração"
+                >
+                  Não foi possível gerar as histórias. Tente novamente.
+                </Alert>
+              </Demo>
+
+              <Demo
+                title="StatusBadge"
+                description="Sempre com ícone e texto."
+              >
+                <div class="flex flex-wrap gap-2">
+                  <StatusBadge
+                    status="success"
+                    label="Concluído"
+                  />
+                  <StatusBadge
+                    status="progress"
+                    label="Gerando"
+                  />
+                  <StatusBadge
+                    status="pending"
+                    label="Na fila"
+                  />
+                  <StatusBadge
+                    status="warning"
+                    label="Revisar"
+                  />
+                  <StatusBadge
+                    status="failure"
+                    label="Falhou"
+                  />
+                </div>
+              </Demo>
+
+              <Demo
+                title="ProgressCard"
+                description="Com valor, indeterminado e slot meta."
+              >
+                <ProgressCard
+                  title="Gerando seu projeto"
+                  :value="42"
+                  :max="100"
+                  caption="Etapa 3 de 7: épicos"
+                >
+                  <template #meta>
+                    Tempo estimado: 2 min
+                  </template>
+                </ProgressCard>
+                <ProgressCard title="Aguardando a fila" />
+              </Demo>
+
+              <Demo
+                title="Skeleton"
+                description="Linhas, bloco e círculo; anunciado com aria-busy."
+              >
+                <div class="flex items-center gap-3">
+                  <Skeleton
+                    variant="circle"
+                    width="2.5rem"
+                  />
+                  <div class="flex flex-1 flex-col gap-2">
+                    <Skeleton width="60%" />
+                    <Skeleton width="40%" />
+                  </div>
+                </div>
+                <Skeleton
+                  variant="block"
+                  height="6rem"
+                />
+              </Demo>
+
+              <EmptyState
+                class="lg:col-span-2"
+                title="Nenhum projeto ainda"
+                description="Crie um projeto para começar a gerar artefatos."
+              >
+                <template #icon>
+                  <Icon icon="lucide:folder-plus" />
+                </template>
+                <template #action>
+                  <Button>Criar projeto</Button>
+                </template>
+              </EmptyState>
+            </div>
+          </TabContent>
+
+          <TabContent value="conteudo">
+            <div class="grid gap-5 lg:grid-cols-2">
+              <Demo
+                title="Accordion"
+                description="Seções recolhíveis (type single)."
+              >
+                <Accordion v-model="accordionOpen">
+                  <AccordionItem
+                    value="a"
+                    title="Como funciona a geração?"
+                  >
+                    Cada etapa gera um artefato a partir do anterior.
+                  </AccordionItem>
+                  <AccordionItem value="b">
+                    <template #trigger>
+                      Quais formatos são exportados?
+                    </template>
+                    Markdown e PDF.
+                  </AccordionItem>
+                </Accordion>
+              </Demo>
+
+              <Demo
+                title="TocList"
+                description="Clique para rolar até a seção."
+              >
+                <TocList
+                  :items="[
+                    { id: 'sec-1', label: 'Contexto' },
+                    { id: 'sec-2', label: 'Requisitos', level: 2 },
+                    { id: 'sec-3', label: 'Arquitetura' },
+                  ]"
+                  active="sec-1"
+                />
+              </Demo>
+
+              <Demo
+                title="Pager"
+                description="Anterior e próximo; o próximo pode estar desabilitado."
+              >
+                <Pager
+                  :prev="{ label: 'Contexto estendido', to: '/' }"
+                  :next="{ label: 'Requisitos', to: '/', disabled: false }"
+                />
+                <Pager
+                  :prev="{ label: 'Visão geral', to: '/' }"
+                  :next="{ label: 'Publicação', to: '/', disabled: true }"
+                />
+              </Demo>
+
+              <Demo
+                title="BottomNav"
+                description="Barra do celular (aqui fixada no próprio bloco)."
+              >
+                <div class="relative h-16 overflow-hidden rounded-lg">
+                  <BottomNav
+                    class="absolute! inset-x-0 bottom-0 rounded-b-lg"
+                    :items="[
+                      { label: 'Início', icon: 'lucide:home', to: '/', active: navActive === 'home' },
+                      { label: 'Projetos', icon: 'lucide:folder', to: '/', dot: true, active: navActive === 'projects' },
+                      { label: 'Conta', icon: 'lucide:user', to: '/', active: navActive === 'account' },
+                    ]"
+                  />
+                </div>
+              </Demo>
+            </div>
+          </TabContent>
+
           <TabContent value="forms">
             <div class="grid gap-5 lg:grid-cols-2">
               <Demo

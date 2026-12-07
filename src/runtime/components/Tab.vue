@@ -6,6 +6,8 @@ import { cn } from '../composables/cn'
 const props = defineProps<{
   value: string
   disabled?: boolean
+  /** Contagem exibida ao lado do rótulo (ex.: itens na aba). */
+  count?: number
   class?: HTMLAttributes['class']
 }>()
 </script>
@@ -23,6 +25,11 @@ const props = defineProps<{
       props.class,
     )"
   >
+    <slot name="icon" />
     <slot />
+    <span
+      v-if="count !== undefined"
+      class="rounded-full bg-surface-muted px-1.5 text-xs tabular-nums group-data-[variant=pills]/tabs:bg-primary-soft group-data-[variant=pills]/tabs:text-primary-soft-foreground"
+    >{{ count }}</span>
   </TabsTrigger>
 </template>
