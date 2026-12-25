@@ -69,7 +69,7 @@ Se preferir um assistente, use `pnpm commit`. O lint roda automaticamente antes 
 3. Abra o pull request explicando o que mudou e por quê. Em mudanças visuais, inclua capturas nos temas claro e escuro.
 4. Avise se a mudança quebra a compatibilidade com quem já usa o Fobos.
 
-Não altere a versão no `package.json` nem o `CHANGELOG.md`: os dois são atualizados automaticamente quando o pull request entra no `main`, o que também publica uma nova versão.
+Não altere a versão no `package.json` nem o `CHANGELOG.md`: os dois são atualizados no release, que quem administra o repositório faz à parte. O merge não publica nada.
 
 ## Licença
 

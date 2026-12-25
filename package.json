@@ -1,6 +1,6 @@
 {
   "name": "@tklsn/fobos",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Fobos - UI da The Koala Solution para Nuxt 4/5, construída sobre Reka UI",
   "repository": {
     "type": "git",
@@ -35,8 +35,7 @@
     "test": "vitest run",
     "test:watch": "vitest watch",
     "test:types": "vue-tsc --noEmit && cd playground && vue-tsc -b --noEmit",
-    "release": "pnpm lint && pnpm test && pnpm dev:prepare && pnpm prepack && node scripts/release.mjs --push && npm publish",
-    "release:nolint": "pnpm dev:prepare && pnpm prepack && node scripts/release.mjs --push",
+    "release": "git switch main && git pull --ff-only --tags && node scripts/release.mjs && git push --atomic origin main \"v$(node -p 'require(\"./package.json\").version')\"",
     "commit": "cz",
     "prepare": "husky"
   },

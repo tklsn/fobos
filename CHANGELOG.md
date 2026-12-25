@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.0
+
+[compare changes](https://github.com/tklsn/fobos/compare/v0.4.0...v0.5.0)
+
+### 📖 Documentation
+
+- Origem do nome Fobos e formatação do README ([dca41b6](https://github.com/tklsn/fobos/commit/dca41b6))
+- Guia de contribuição e política de segurança ([a8cd704](https://github.com/tklsn/fobos/commit/a8cd704))
+
+### ❤️ Contributors
+
+- Sidney Alex <silvercenturion2@gmail.com>
+
 ## v0.4.0
 
 [compare changes](https://github.com/tklsn/fobos/compare/v0.3.0...v0.4.0)
