@@ -4,6 +4,8 @@ UI da The Koala Solution para **Nuxt 4 e Nuxt 5**, construída sobre o [Reka UI]
 
 O Fobos é o sucessor do [`@tklsn/moon`](https://github.com/tklsn/moon): mantém os mesmos nomes de componentes, o mesmo visual e quase a mesma API, mas troca o `zag-js` pelos primitivos acessíveis do Reka UI e remove a dependência obrigatória do `@nuxtjs/i18n`.
 
+> O nome vem de Fobos, uma das duas luas de Marte.
+
 - ✅ Nuxt `>=4.0.0`, testado com Nuxt 4.7 e Nuxt 5 nightly (`future.compatibilityVersion: 5`)
 - ♿ Acessibilidade (foco, teclado, ARIA) herdada do Reka UI
 - 🎨 Tailwind CSS v4 com tokens de tema sobrescrevíveis
@@ -25,18 +27,18 @@ pnpm add @tklsn/fobos
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@tklsn/fobos'],
+  modules: ["@tklsn/fobos"],
   fobos: {
     // todas as opções são opcionais
-    prefix: '',          // 'F' → <FButton>, <FModal>...
-    css: true,           // injeta o CSS do Fobos (Tailwind + tokens)
-    tailwind: 'vite',    // 'vite' | 'postcss' | false
-    dark: false,         // classes de dark mode no <body>
-    locale: 'pt-BR',     // 'pt-BR' | 'en'
-    messages: {},        // ex.: { en: { addFile: 'Upload' } }
-    reka: false,         // true → registra os primitivos como <RekaDialogRoot>...
+    prefix: "", // 'F' → <FButton>, <FModal>...
+    css: true, // injeta o CSS do Fobos (Tailwind + tokens)
+    tailwind: "vite", // 'vite' | 'postcss' | false
+    dark: false, // classes de dark mode no <body>
+    locale: "pt-BR", // 'pt-BR' | 'en'
+    messages: {}, // ex.: { en: { addFile: 'Upload' } }
+    reka: false, // true → registra os primitivos como <RekaDialogRoot>...
   },
-})
+});
 ```
 
 Para antecipar o comportamento do Nuxt 5 no Nuxt 4:
@@ -44,62 +46,62 @@ Para antecipar o comportamento do Nuxt 5 no Nuxt 4:
 ```ts
 export default defineNuxtConfig({
   future: { compatibilityVersion: 5 },
-})
+});
 ```
 
 ## Componentes
 
-| Componente | Base | Observações |
-| --- | --- | --- |
-| `Button` | `Primitive` | variantes `default`, `solid`, `opaque`, `outlined`, `danger`, `dangerOutlined`, `ghost`, `link`; tamanhos `xs`–`lg`/`icon`/`iconSm`; `sending`; `as` / `as-child` |
-| `Input`, `Textarea`, `Select` | nativo | `v-model`, `variant`, `size` |
-| `FormGroup` | — | `hint` e `error` abaixo do campo |
-| `SelectMenu` | `Select` | select acessível a partir de `options` |
-| `Label` | `Label` | `required` mostra asterisco |
-| `PinInput` | `PinInput` | `v-model: string[]`, `length`, `size`, `otp`, `mask`, evento `complete` |
-| `SegmentedControl` + `SegmentControlItem` | `RadioGroup` | `v-model`, `block` |
-| `Tabs` + `Tab` + `TabContent` | `Tabs` | `v-model`, `variant="line" \| "pills"` (indicador animado); painéis no slot `content`; `Tab` aceita `count` e slot `icon` |
-| `Alert` | — | `variant` `info`, `success`, `warning`, `danger` (`role="alert"` só no danger); `title`, slot `action` |
-| `StatusBadge` | — | `status` `success`, `progress`, `pending`, `failure`, `warning`; ícone + `label` |
-| `ProgressCard` | `Progress` | `title`, `value`, `max`, `caption`, slot `meta`; sem `value`, barra indeterminada |
-| `Skeleton` | — | `variant` `line`, `block`, `circle`; `width`, `height`; `aria-busy` |
-| `EmptyState` | — | `title`, `description`; slots `icon` e `action` |
-| `Accordion` + `AccordionItem` | `Accordion` | `type` (`single`/`multiple`), `v-model`, `collapsible`; item: `value`, `title`, slot `trigger` |
-| `BottomNav` + `BottomNavItem` | — | `items` ou slot padrão; `hidden`; item: `label`, `icon`, `to`, `active`, `dot`; alvos de 44 px |
-| `Pager` | — | `prev` e `next` (`label`, `to`; `next.disabled`) |
-| `TocList` | — | `items` (`id`, `label`, `level`), `active`; rola até a âncora |
-| `SideBarTabs`, `SideBarButton`, `SideBarBase` | `Tabs` | `SideBarBase`: `variant` `card` (padrão) ou `flat` |
-| `DropdownMenu` + `DropdownMenuTrigger` + `DropdownMenuContent` + `DropdownMenuItem` | `DropdownMenu` | `v-model:open`, `modal`; gatilho com `as-child`; conteúdo com `align`, `side`, `side-offset`; item com `disabled` e evento `select` |
-| `Modal` | `Dialog` | `v-model:open`, `title`, `description`, `size`, slots `trigger` e `footer` |
-| `ModalBase` | `Dialog` | compatibilidade com o moon (`:is-open` + `@close`) |
-| `Sheet` | `Dialog` | painel lateral (`side="left" \| "right"`, `show-close`) |
-| `Tooltip` | `Tooltip` | `message` ou slot `content` |
-| `PopoverBase` | `Popover` | gatilho no slot padrão, conteúdo no slot `content`, `placement`, `arrow`, `unstyled` |
-| `ScreenMapButton` | `HoverCard` | slot opcional `preview` |
-| `Steps` | `Stepper` | `v-model` base 0, slot `complete` |
-| `Splitter` | `Splitter` | slots `a` e `b`, `direction`, `auto-save-id` |
-| `Avatar` | `Avatar` | imagem com fallback de iniciais, `size` (`xs`–`xl`) |
-| `FileUpload` | nativo | arrastar e soltar, lista com tamanho, `max-files`, `accept`, `hint`, `v-model: File[]` |
-| `ButtonTheme` | — | alterna dark / light / sistema |
-| `Breadcrumb`, `CardBase`, `ArticleBase`, `FormGroup`, `Icon`, `Loading` | — | |
-| `AppBaseLayout`, `LoginBaseLayout`, `NewNav` | — | layouts |
-| `Table`, `Tr`, `Th`, `Td` | — | tabela (`striped`) |
+| Componente                                                                          | Base           | Observações                                                                                                                                                       |
+| ----------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                                                                            | `Primitive`    | variantes `default`, `solid`, `opaque`, `outlined`, `danger`, `dangerOutlined`, `ghost`, `link`; tamanhos `xs`–`lg`/`icon`/`iconSm`; `sending`; `as` / `as-child` |
+| `Input`, `Textarea`, `Select`                                                       | nativo         | `v-model`, `variant`, `size`                                                                                                                                      |
+| `FormGroup`                                                                         | —              | `hint` e `error` abaixo do campo                                                                                                                                  |
+| `SelectMenu`                                                                        | `Select`       | select acessível a partir de `options`                                                                                                                            |
+| `Label`                                                                             | `Label`        | `required` mostra asterisco                                                                                                                                       |
+| `PinInput`                                                                          | `PinInput`     | `v-model: string[]`, `length`, `size`, `otp`, `mask`, evento `complete`                                                                                           |
+| `SegmentedControl` + `SegmentControlItem`                                           | `RadioGroup`   | `v-model`, `block`                                                                                                                                                |
+| `Tabs` + `Tab` + `TabContent`                                                       | `Tabs`         | `v-model`, `variant="line" \| "pills"` (indicador animado); painéis no slot `content`; `Tab` aceita `count` e slot `icon`                                         |
+| `Alert`                                                                             | —              | `variant` `info`, `success`, `warning`, `danger` (`role="alert"` só no danger); `title`, slot `action`                                                            |
+| `StatusBadge`                                                                       | —              | `status` `success`, `progress`, `pending`, `failure`, `warning`; ícone + `label`                                                                                  |
+| `ProgressCard`                                                                      | `Progress`     | `title`, `value`, `max`, `caption`, slot `meta`; sem `value`, barra indeterminada                                                                                 |
+| `Skeleton`                                                                          | —              | `variant` `line`, `block`, `circle`; `width`, `height`; `aria-busy`                                                                                               |
+| `EmptyState`                                                                        | —              | `title`, `description`; slots `icon` e `action`                                                                                                                   |
+| `Accordion` + `AccordionItem`                                                       | `Accordion`    | `type` (`single`/`multiple`), `v-model`, `collapsible`; item: `value`, `title`, slot `trigger`                                                                    |
+| `BottomNav` + `BottomNavItem`                                                       | —              | `items` ou slot padrão; `hidden`; item: `label`, `icon`, `to`, `active`, `dot`; alvos de 44 px                                                                    |
+| `Pager`                                                                             | —              | `prev` e `next` (`label`, `to`; `next.disabled`)                                                                                                                  |
+| `TocList`                                                                           | —              | `items` (`id`, `label`, `level`), `active`; rola até a âncora                                                                                                     |
+| `SideBarTabs`, `SideBarButton`, `SideBarBase`                                       | `Tabs`         | `SideBarBase`: `variant` `card` (padrão) ou `flat`                                                                                                                |
+| `DropdownMenu` + `DropdownMenuTrigger` + `DropdownMenuContent` + `DropdownMenuItem` | `DropdownMenu` | `v-model:open`, `modal`; gatilho com `as-child`; conteúdo com `align`, `side`, `side-offset`; item com `disabled` e evento `select`                               |
+| `Modal`                                                                             | `Dialog`       | `v-model:open`, `title`, `description`, `size`, slots `trigger` e `footer`                                                                                        |
+| `ModalBase`                                                                         | `Dialog`       | compatibilidade com o moon (`:is-open` + `@close`)                                                                                                                |
+| `Sheet`                                                                             | `Dialog`       | painel lateral (`side="left" \| "right"`, `show-close`)                                                                                                           |
+| `Tooltip`                                                                           | `Tooltip`      | `message` ou slot `content`                                                                                                                                       |
+| `PopoverBase`                                                                       | `Popover`      | gatilho no slot padrão, conteúdo no slot `content`, `placement`, `arrow`, `unstyled`                                                                              |
+| `ScreenMapButton`                                                                   | `HoverCard`    | slot opcional `preview`                                                                                                                                           |
+| `Steps`                                                                             | `Stepper`      | `v-model` base 0, slot `complete`                                                                                                                                 |
+| `Splitter`                                                                          | `Splitter`     | slots `a` e `b`, `direction`, `auto-save-id`                                                                                                                      |
+| `Avatar`                                                                            | `Avatar`       | imagem com fallback de iniciais, `size` (`xs`–`xl`)                                                                                                               |
+| `FileUpload`                                                                        | nativo         | arrastar e soltar, lista com tamanho, `max-files`, `accept`, `hint`, `v-model: File[]`                                                                            |
+| `ButtonTheme`                                                                       | —              | alterna dark / light / sistema                                                                                                                                    |
+| `Breadcrumb`, `CardBase`, `ArticleBase`, `FormGroup`, `Icon`, `Loading`             | —              |                                                                                                                                                                   |
+| `AppBaseLayout`, `LoginBaseLayout`, `NewNav`                                        | —              | layouts                                                                                                                                                           |
+| `Table`, `Tr`, `Th`, `Td`                                                           | —              | tabela (`striped`)                                                                                                                                                |
 
 ### Composables (auto-importados)
 
-| Composable | Retorno |
-| --- | --- |
-| `useModal()` | `{ Component, open, openModal, closeModal, toggleModal }` |
-| `useSideBarModal()` | `{ Component, open, openModal, closeModal }` |
-| `usePopover(id?, placement?)` | `{ Popover, open, toggle, show, hide }` |
+| Composable                     | Retorno                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `useModal()`                   | `{ Component, open, openModal, closeModal, toggleModal }`                                                   |
+| `useSideBarModal()`            | `{ Component, open, openModal, closeModal }`                                                                |
+| `usePopover(id?, placement?)`  | `{ Popover, open, toggle, show, hide }`                                                                     |
 | `useSteps(steps, { linear? })` | `{ StepsComponent, actualStep, nextStep, prevStep, goToStep, reset, hasNextStep, hasPrevStep, isComplete }` |
-| `useFobosLocale()` | `{ locale, messages, t }` |
-| `useFooterDate(startYear?)` | `ComputedRef<string>` |
-| `cn(...classes)` | `clsx` + `tailwind-merge` |
+| `useFobosLocale()`             | `{ locale, messages, t }`                                                                                   |
+| `useFooterDate(startYear?)`    | `ComputedRef<string>`                                                                                       |
+| `cn(...classes)`               | `clsx` + `tailwind-merge`                                                                                   |
 
 ```vue
 <script setup lang="ts">
-const { Component: ConfirmModal, openModal, closeModal } = useModal()
+const { Component: ConfirmModal, openModal, closeModal } = useModal();
 </script>
 
 <template>
@@ -118,16 +120,16 @@ const { Component: ConfirmModal, openModal, closeModal } = useModal()
 
 O Fobos usa **tokens semânticos**, que trocam sozinhos no dark mode (classe `.dark` no `<html>`):
 
-| Token (utilitário Tailwind) | Uso |
-| --- | --- |
-| `background` / `foreground` | fundo da página e texto principal |
-| `surface` / `surface-muted` | cards, painéis e áreas secundárias |
-| `muted` | texto secundário |
-| `border` / `border-strong` / `input` | bordas e campos |
-| `ring` | anel de foco |
-| `primary`, `primary-hover`, `primary-foreground` | ação principal |
-| `primary-soft`, `primary-soft-foreground` | destaques suaves (item ativo, badges) |
-| `danger`, `danger-soft`, `success-soft`, `warning-soft` (+ `-foreground`) | estados |
+| Token (utilitário Tailwind)                                               | Uso                                   |
+| ------------------------------------------------------------------------- | ------------------------------------- |
+| `background` / `foreground`                                               | fundo da página e texto principal     |
+| `surface` / `surface-muted`                                               | cards, painéis e áreas secundárias    |
+| `muted`                                                                   | texto secundário                      |
+| `border` / `border-strong` / `input`                                      | bordas e campos                       |
+| `ring`                                                                    | anel de foco                          |
+| `primary`, `primary-hover`, `primary-foreground`                          | ação principal                        |
+| `primary-soft`, `primary-soft-foreground`                                 | destaques suaves (item ativo, badges) |
+| `danger`, `danger-soft`, `success-soft`, `warning-soft` (+ `-foreground`) | estados                               |
 
 Exemplo: `bg-surface text-foreground border-border`. Evite `dark:` para cores: os tokens já resolvem isso.
 
