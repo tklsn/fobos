@@ -1,12 +1,11 @@
 name: CI
 
-# Mesmo fluxo do @tklsn/moon: cada push no main gera uma nova versão minor
-# (changelogen), commita o CHANGELOG + tag, cria a GitHub Release e publica
-# no GitHub Packages.
+# A tag sai do `pnpm release` (veja o README). Ela publica no GitHub Packages
+# e cria a GitHub Release.
 on:
   push:
-    branches:
-      - main
+    tags:
+      - "v*"
 
 concurrency:
   group: release
@@ -16,8 +15,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     permissions:
-      actions: write
-      contents: write
+      contents: write # cria a GitHub Release
       packages: write
     steps:
       - uses: actions/checkout@v4
@@ -30,12 +28,16 @@ jobs:
           registry-url: https://npm.pkg.github.com/
           scope: '@tklsn'
       - run: pnpm install --frozen-lockfile
-      - run: git config --global user.email "${{ github.actor }}@users.noreply.github.com"
-      - run: git config --global user.name "${{ github.actor }}"
-      - run: pnpm run release:nolint
-        env:
-          # Permite ao changelogen criar a GitHub Release da nova tag
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # A tag precisa estar na main e ter a mesma versão do package.json.
+      - name: Conferir a tag
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: pnpm dev:prepare
+      # O `prepack` gera o build antes de publicar.
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: pnpm exec changelogen gh release "$GITHUB_REF_NAME"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
