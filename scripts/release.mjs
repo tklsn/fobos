@@ -10,7 +10,7 @@ const next = `${major}.${minor + 1}.0`
 
 console.log(`[fobos] release ${version} → ${next}`)
 
-execFileSync('changelogen', ['--release', '--clean', '--no-github', '-r', next, ...process.argv.slice(2)], {
+execFileSync('changelogen', ['--release', '--clean', '--no-github', '--hideAuthorEmail', '-r', next, ...process.argv.slice(2)], {
   stdio: 'inherit',
   shell: process.platform === 'win32',
 })
